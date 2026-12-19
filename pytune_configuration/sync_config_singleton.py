@@ -4,6 +4,7 @@ import threading
 import psycopg2
 from pytune_configuration.root_config import root_config
 from pytune_configuration.utils import parse_value
+from pytune_configuration.studio import configure_studio
 
 
 class SimpleConfig:
@@ -21,6 +22,8 @@ class SimpleConfig:
             self._initialized = True
             self.table_name = table_name
             self._load_configurations()
+            if table_name == "configurations":
+                configure_studio(self)
 
             self.REDIS_URL = os.getenv("REDIS_URL", "redis://127.0.0.1:6379")
             self.RABBIT_BROKER_URL = os.getenv(
@@ -72,5 +75,3 @@ class SimpleConfig:
 # Instance globale
 config = SimpleConfig(table_name="configurations")
 
-# Exemple d'accès à une configuration
-print("Simple Coonfifg Ready: ", config.__ZZZ__)
